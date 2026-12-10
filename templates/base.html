@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>備品貸出管理</title>
+  <style>
+    body { font-family: sans-serif; margin: 0 auto; max-width: 900px; padding: 0 16px; }
+    nav { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #ccc; }
+    nav form { display: inline; margin: 0; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: left; }
+    th { background: #eee; }
+    td form { display: inline; }
+    .lent, .danger { color: #c00; }
+    .overdue { color: #c00; font-weight: bold; }
+    form.filter { margin: 12px 0; }
+    button.danger { background: #c00; color: #fff; border: 0; padding: 6px 12px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <nav>
+    <strong>備品貸出管理</strong>
+    <a href="{% url 'equipment:list' %}">一覧</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'equipment:my_loans' %}">自分の貸出</a>
+      <span>{{ user.username }} さん</span>
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">ログアウト</button>
+      </form>
+    {% else %}
+      <a href="{% url 'login' %}">ログイン</a>
+    {% endif %}
+  </nav>
+
+  {% block content %}{% endblock %}
+</body>
+</html>
